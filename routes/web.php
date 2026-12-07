@@ -1,40 +1,12 @@
 <?php
 
+use App\Http\Controllers\IdeaController;
 use Illuminate\Support\Facades\Route;
-use App\Models\Idea;
 
-Route::get('/', function () {
-    // $ideas = Idea::query()
-    //     ->when(request('state'), function ($query, $state) {
-    //         $query->where('state', $state);
-    //     })
-    //     ->get();
-
-    $ideas = Idea::all();
-
-
-    return view('ideas', [
-        'ideas' => $ideas
-    ]);
-});
-
-Route::post('/ideas', function () {
-    Idea::create([
-        'description'=> request('idea'),
-        'state' => 'pending'
-    ]);
-
-    return redirect('/');
-});
-
-// Route::get('/', function () {
-//     return view('welcome');
-// });
-
-// Route::get('/about', function () {
-//     return view('about');
-// });
-
-// Route::get('/contact', function () {
-//     return view('contact');
-// });
+Route::get('/ideas', [IdeaController::class, 'index']);
+Route::get('/ideas/create', [IdeaController::class, 'create']);
+Route::post('/ideas', [IdeaController::class, 'store']);
+Route::get('/ideas/{idea}', [IdeaController::class, 'show']);
+Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit']);
+Route::patch('/ideas/{idea}', [IdeaController::class, 'update']);
+Route::delete('/ideas/{idea}', [IdeaController::class, 'destroy']);
