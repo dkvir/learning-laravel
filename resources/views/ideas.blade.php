@@ -27,11 +27,13 @@
         </div>
         <div class="ideas px-4 mt-10">
             <h2 class="ideas  text-3xl font-bold">Your ideas</h2>
-            <ul class="list">
-                @foreach ($ideas as $idea)
-                    <li class="item">{{ $idea }}</li>
-                @endforeach
-            </ul>
+            @if ($ideas->count())
+                <ul class="list">
+                    @foreach ($ideas as $idea)
+                        <li class="item">{{ $idea->description }}</li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
     </section>
     <section>
