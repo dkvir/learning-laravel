@@ -3,32 +3,26 @@
 ])
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }} | Demo App</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
-        .card {
-            background-color: gray;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .m-w-400 {
-            max-width: 400px;
-            margin: auto;
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
 </head>
-<body>
-    <!-- <nav>
-        <a href="/">Home Page</a>
-        <a href="/about">About Page</a>
-        <a href="/contact">Contact Page</a>
-    </nav> -->
-    <main>
+<body class="min-h-screen bg-base-200 text-base-content">
+    <header class="navbar border-b border-base-300 bg-base-100 px-4 shadow-sm sm:px-8">
+        <div class="mx-auto flex w-full max-w-6xl items-center justify-between">
+            <a href="/ideas" class="text-xl font-bold tracking-tight text-primary">Idea Board</a>
+            <nav aria-label="Main navigation" class="flex items-center gap-2">
+                <a href="/ideas" class="btn btn-ghost btn-sm">Ideas</a>
+                <a href="/ideas/create" class="btn btn-primary btn-sm">New idea</a>
+            </nav>
+        </div>
+    </header>
+    <main class="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         {{ $slot }}
     </main>
 </body>

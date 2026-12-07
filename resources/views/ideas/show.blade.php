@@ -1,12 +1,14 @@
 <x-layout title="Ideas">
-    <section class="min-h-screen bg-slate-50 px-4 py-12 sm:px-6 sm:py-20">
-        <div class="ideas px-4 mt-10">
-            <h2 class="ideas  text-3xl font-bold">Your idea</h2>
-            <div class="item mt-2">{{ $idea->description }}</div>
-            <a class="mt-6 inline-block rounded-md px-3 py-2 bg-indigo-500" href="/ideas/{{$idea-> id }}/edit">edit</a>
-        </div>
-
+    <section class="mx-auto max-w-3xl">
+        <a href="/ideas" class="link link-hover text-sm text-base-content/60">← Back to ideas</a>
+        <article class="card mt-5 border border-base-300 bg-base-100 shadow-sm">
+            <div class="card-body p-6 sm:p-8">
+                <p class="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Your idea</p>
+                <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{{ $idea->description }}</h1>
+                <div class="card-actions mt-4">
+                    <a class="btn btn-primary" href="/ideas/{{ $idea->id }}/edit">Edit idea</a>
+                </div>
+            </div>
+        </article>
     </section>
-    <section>
-
 </x-layout>
