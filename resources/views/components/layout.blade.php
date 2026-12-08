@@ -26,7 +26,12 @@
                 <form method='POST' action='/logout'>
                     @csrf
                     @method('DELETE')
-                    <button class='btn btn-primary btn-sm'>Log out</button>
+                    <div class="flex items-center">
+                        <div class="name mr-6">
+                            {{ Auth::User()->name }}
+                        </div>
+                        <button class='btn btn-primary btn-sm'>Log out</button>
+                    </div>
                 </form>
             @endauth
         </div>

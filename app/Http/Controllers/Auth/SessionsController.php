@@ -22,24 +22,24 @@ class SessionsController extends Controller
      */
     public function store(Request $request)
     {
-        //validate
+        // validate
         $validated = $request->validate([
             'email' => ['required', 'email', 'string', 'max:255'],
-            'password' => ['required', 'string', Password::default()]
+            'password' => ['required', 'string', Password::default()],
         ]);
 
-        //attempt a login
-        if(Auth::attempt($validated)) {
-            //regenerate session
+        // attempt a login
+        if (Auth::attempt($validated)) {
+            // regenerate session
             $request->session()->regenerate();
 
-            //redirect success
+            // redirect success
             return redirect('/ideas');
-        };
+        }
 
-        //redirect fail
+        // redirect fail
         return back()->withErrors([
-            'email' => 'The provided credentials do not match our records'
+            'email' => 'The provided credentials do not match our records',
         ]);
     }
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Idea;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class IdeaController extends Controller
 {
@@ -18,11 +19,12 @@ class IdeaController extends Controller
         //     })
         //     ->get();
 
-        $ideas = Idea::all();
-
+        $ideas = Idea::query()->where([
+            'user_id' => Auth::id(),
+        ])->get();
 
         return view('ideas.index', [
-            'ideas' => $ideas
+            'ideas' => $ideas,
         ]);
     }
 
@@ -41,12 +43,13 @@ class IdeaController extends Controller
     {
 
         $request->validate([
-            'description' => ['required', 'min:10']
+            'description' => ['required', 'min:10'],
         ]);
 
         Idea::create([
-            'description'=> request('description'),
-            'state' => 'pending'
+            'description' => request('description'),
+            'state' => 'pending',
+            'user_id' => Auth::id(),
         ]);
 
         return redirect('/ideas');
@@ -58,7 +61,7 @@ class IdeaController extends Controller
     public function show(Idea $idea)
     {
         return view('ideas.show', [
-            'idea' => $idea
+            'idea' => $idea,
         ]);
     }
 
@@ -68,7 +71,7 @@ class IdeaController extends Controller
     public function edit(Idea $idea)
     {
         return view('ideas.edit', [
-            'idea' => $idea
+            'idea' => $idea,
         ]);
     }
 
@@ -78,11 +81,11 @@ class IdeaController extends Controller
     public function update(Request $request, Idea $idea)
     {
         $request->validate([
-            'description' => ['required', 'min:10']
+            'description' => ['required', 'min:10'],
         ]);
 
         $idea->update([
-            'description' => request('description')
+            'description' => request('description'),
         ]);
 
         return redirect("ideas/{$idea->id}");
