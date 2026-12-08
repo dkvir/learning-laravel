@@ -16,10 +16,19 @@
     <header class="navbar border-b border-base-300 bg-base-100 px-4 shadow-sm sm:px-8">
         <div class="mx-auto flex w-full max-w-6xl items-center justify-between">
             <a href="/ideas" class="text-xl font-bold tracking-tight text-primary">Idea Board</a>
-            <nav aria-label="Main navigation" class="flex items-center gap-2">
-                <a href="/ideas" class="btn btn-ghost btn-sm">Ideas</a>
-                <a href="/ideas/create" class="btn btn-primary btn-sm">New idea</a>
-            </nav>
+            @guest
+                <nav aria-label="Auth" class="flex items-center gap-2">
+                    <a href="/login" class="btn btn-ghost btn-sm">Login</a>
+                    <a href="/register" class="btn btn-primary btn-sm">Register</a>
+                </nav>
+            @endguest
+            @auth
+                <form method='POST' action='/logout'>
+                    @csrf
+                    @method('DELETE')
+                    <button class='btn btn-primary btn-sm'>Log out</button>
+                </form>
+            @endauth
         </div>
     </header>
     <main class="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
