@@ -34,4 +34,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Idea::class);
     }
+
+    public function isAdmin()
+    {
+        return $this->id === 1;
+    }
 }

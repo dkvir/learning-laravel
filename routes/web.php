@@ -1,9 +1,9 @@
 <?php
 
-use App\Http\Controllers\IdeaController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisterUserController;
 use App\Http\Controllers\Auth\SessionsController;
+use App\Http\Controllers\IdeaController;
+use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
     Route::get('/ideas', [IdeaController::class, 'index']);
@@ -24,3 +24,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [SessionsController::class, 'create']);
     Route::post('/login', [SessionsController::class, 'store']);
 });
+
+Route::get('/admin', function () {
+    return 'asflkmsk';
+})->can('view-admin');

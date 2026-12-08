@@ -16,11 +16,21 @@
     <header class="navbar border-b border-base-300 bg-base-100 px-4 shadow-sm sm:px-8">
         <div class="mx-auto flex w-full max-w-6xl items-center justify-between">
             <a href="/ideas" class="text-xl font-bold tracking-tight text-primary">Idea Board</a>
+            <ul aria-label="Auth" class="flex items-center gap-2">
+                <li class="item">
+                    <a href="/ideas" class="btn btn-ghost btn-sm">Ideas</a>
+                </li>
+                @can('view-admin')
+                    <li class="item">
+                        <a href="/admin" class="btn btn-ghost btn-sm">Admin</a>
+                    </li>
+                @endcan
+            </ul>
             @guest
-                <nav aria-label="Auth" class="flex items-center gap-2">
+                <div aria-label="Auth" class="flex items-center gap-2">
                     <a href="/login" class="btn btn-ghost btn-sm">Login</a>
                     <a href="/register" class="btn btn-primary btn-sm">Register</a>
-                </nav>
+                </div>
             @endguest
             @auth
                 <form method='POST' action='/logout'>
