@@ -56,7 +56,7 @@
                     <x-forms.error name="password" />
                 </div>
 
-                <button type="submit" class="btn btn-primary mt-1 w-full">Create account</button>
+                <button type="submit" class="btn btn-primary mt-1 w-full" data-test="register-button">Create account</button>
             </div>
         </form>
     </section>
